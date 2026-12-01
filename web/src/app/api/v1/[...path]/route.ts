@@ -25,6 +25,24 @@ async function proxyRequest(req: NextRequest, { params }: { params: Promise<{ pa
   const token = cookieToken || bearerToken;
 
   const method = req.method;
+
+  // Preserve exact raw bytes and Stripe-Signature header for Stripe webhooks.
+  if (path === "/billing/webhooks/stripe" && method === "POST") {
+    const rawBody = await req.arrayBuffer();
+    const sig = req.headers.get("stripe-signature");
+    const upstream = await fetch(`${apiBase()}/v1${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": req.headers.get("content-type") ?? "application/json",
+        ...(sig ? { "stripe-signature": sig } : {}),
+      },
+      body: rawBody,
+      cache: "no-store",
+    });
+    const data = await upstream.json().catch(() => ({}));
+    return NextResponse.json(data, { status: upstream.status });
+  }
+
   let body: unknown = undefined;
   if (method !== "GET" && method !== "HEAD") {
     try {

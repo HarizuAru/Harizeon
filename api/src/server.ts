@@ -19,6 +19,7 @@ import { driftRoutes } from "./routes/drift";
 import { complianceRoutes } from "./routes/compliance";
 import { trustRoutes } from "./routes/trust";
 import { threatRoutes } from "./routes/threats";
+import { stripeWebhookRoutes } from "./routes/stripeWebhook";
 import { authenticate, requireAuth } from "./plugins/auth";
 import { securityPlugin } from "./plugins/security";
 import { requestIdHook, errorHandler } from "./lib/errors";
@@ -66,6 +67,8 @@ export async function buildServer() {
     await v1.register(authRoutes);
     // Public trust certification endpoint (/v1/public/trust/:slug)
     await v1.register(trustRoutes);
+    // Public Stripe webhook endpoint (/v1/billing/webhooks/stripe; HMAC-verified)
+    await v1.register(stripeWebhookRoutes);
 
       // Protected routes in their own encapsulated context: requireAuth is added
       // BEFORE these register, so it can never leak onto the public routes.

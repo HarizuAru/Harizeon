@@ -116,6 +116,7 @@ services:
       COOKIE_SECURE: "true"
       PUBLIC_API_BASE: ${PUBLIC_API_BASE:-http://localhost:8080}
       HARIZEON_RUN_LOOPS: "true"
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
     dns:
       - 1.1.1.1
       - 8.8.8.8

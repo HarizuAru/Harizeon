@@ -32,6 +32,8 @@ const Env = z.object({  NODE_ENV: z.enum(["development", "test", "production"]).
   // honestly instead of silently dropping mail (§08).
   HARIZEON_EMAIL_API_KEY: z.string().optional(),
   HARIZEON_EMAIL_FROM: z.string().default("Harizeon <alerts@harizeon.local>"),
+  // Stripe webhook signing secret (whsec_...). Required to accept Stripe webhooks.
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
   // Allow verification fetches to non-public hosts (loopback/test). NEVER true
   // in production — the SSRF guard (§11) must stay enforced where it matters.
   VERIFY_ALLOW_PRIVATE: bool(false),
